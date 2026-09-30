@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>StockXpert – About</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script defer src="js/common.js"></script>
+</head>
+<body class="page theme-dark" onload="applyTheme(); requireAuth(); highlight('about');">
+  <div class="layout">
+
+    <!-- Sidebar -->
+    <div class="sidebar">
+      <div>
+        <div class="logo">StockXpert</div>
+        <div class="user-label">Logged in as: <span id="currentUser"></span></div>
+      </div>
+      <div class="nav">
+        <a class="nav-link" href="dashboard.html">Dashboard</a>
+        <a class="nav-link" href="portfolio.html">Portfolio</a>
+        <a class="nav-link" href="comparison.html">Comparison</a>
+        <a class="nav-link" href="news.html">News</a>
+        <a class="nav-link" href="learn.html">Learn</a>
+        <a class="nav-link active" href="about.html">About</a>
+      </div>
+      <div>
+        <select id="themeSelect" class="theme-select" onchange="changeTheme(this.value)">
+          <option value="dark">Trading Dark</option>
+          <option value="light">Finance Light</option>
+          <option value="glass">Glassmorphism</option>
+        </select>
+      </div>
+      <div><button class="btn btn-ghost" onclick="logout()">Logout</button></div>
+    </div>
+
+    <!-- Main -->
+    <div class="main">
+      <div class="card">
+        <h1>About StockXpert</h1>
+        <p style="margin-top:8px; line-height:1.55;">
+          StockXpert is a stock market learning & simulation platform created to make finance
+          understandable for beginners, students and first-time investors.
+          It bridges <b>engineering + economics</b> by combining data visualization,
+          decision-support indicators, and educational modules.
+        </p>
+      </div>
+
+      <div class="card">
+        <h2>Problem We Solve</h2>
+        <p style="margin-top:6px;">
+          Most stock platforms are built for real trading and require financial risk.
+          StockXpert provides a safe environment to learn without real money.
+        </p>
+      </div>
+
+      <div class="card">
+        <h2>Objectives</h2>
+        <ul style="margin-top:6px; line-height:1.6;">
+          <li>Simplify stock analysis through visuals & indicators</li>
+          <li>Teach economics concepts like demand & supply, equilibrium and ROI</li>
+          <li>Give students a risk-free virtual trading experience</li>
+          <li>Make stock learning fun using comparisons, predictions & quizzes</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2>Tech Stack Used</h2>
+        <p style="margin-top:6px;">HTML · CSS · JavaScript · LocalStorage · Plotly.js</p>
+      </div>
+
+      <div class="card">
+        <h2>Developed By</h2>
+        <p style="margin-top:6px; font-size:1.1rem;"><b>Arpita Majumder</b></p>
+        <p style="color:var(--muted); margin-top:2px;">B.Tech — 3rd Semester</p>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

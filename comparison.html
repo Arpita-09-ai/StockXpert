@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>StockXpert – Sector Comparison</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
+  <script defer src="js/common.js"></script>
+  <script defer src="js/comparison.js"></script>
+</head>
+<body class="page theme-dark" onload="applyTheme(); requireAuth(); setTimeout(renderComparison, 100);">
+  <div class="layout">
+
+    <!-- Sidebar -->
+    <div class="sidebar">
+      <div>
+        <div class="logo">StockXpert</div>
+        <div style="font-size:0.8rem; color:var(--muted); margin-top:4px;">
+          Logged in as: <span id="currentUser"></span>
+        </div>
+      </div>
+      <div>
+        <div class="nav-section-title">Navigation</div>
+        <a class="nav-link" href="dashboard.html">Dashboard</a>
+        <a class="nav-link" href="portfolio.html">Portfolio</a>
+        <a class="nav-link" href="comparison.html">Comparison</a>
+        <a class="nav-link" href="news.html">News</a>
+        <a class="nav-link" href="learn.html">Learn</a>
+        <a class="nav-link" href="about.html">About</a>
+      </div>
+      <div>
+        <div class="nav-section-title">Theme</div>
+        <select id="themeSelect" class="theme-select" onchange="changeTheme(this.value)">
+          <option value="dark">Trading Dark</option>
+          <option value="light">Finance Light</option>
+          <option value="glass">Glassmorphism</option>
+        </select>
+      </div>
+      <div>
+        <button class="btn btn-ghost" onclick="logout()">Logout</button>
+      </div>
+    </div>
+
+    <!-- Main -->
+    <div class="main">
+      <div class="card">
+        <h2>Sector Comparison</h2>
+        <p style="font-size:0.9rem; color:var(--muted); margin-top:4px;">
+          Compare how different stocks have moved over the same period.
+          Line chart shows indexed price movement, bar chart shows total percentage growth.
+        </p>
+
+        <div style="margin:10px 0; display:flex; flex-wrap:wrap; gap:6px;">
+          <select id="s1" class="theme-select" style="max-width:140px;">
+            <option value="TCS">TCS</option>
+            <option value="INFY">INFY</option>
+            <option value="WIPRO">WIPRO</option>
+            <option value="RELIANCE">RELIANCE</option>
+          </select>
+          <select id="s2" class="theme-select" style="max-width:140px;">
+            <option value="INFY">INFY</option>
+            <option value="TCS">TCS</option>
+            <option value="WIPRO">WIPRO</option>
+            <option value="RELIANCE">RELIANCE</option>
+          </select>
+          <select id="s3" class="theme-select" style="max-width:140px;">
+            <option value="">(optional)</option>
+            <option value="TCS">TCS</option>
+            <option value="INFY">INFY</option>
+            <option value="WIPRO">WIPRO</option>
+            <option value="RELIANCE">RELIANCE</option>
+          </select>
+          <select id="s4" class="theme-select" style="max-width:140px;">
+            <option value="">(optional)</option>
+            <option value="TCS">TCS</option>
+            <option value="INFY">INFY</option>
+            <option value="WIPRO">WIPRO</option>
+            <option value="RELIANCE">RELIANCE</option>
+          </select>
+
+          <button class="btn btn-primary" style="width:auto;" onclick="renderComparison()">Compare</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Indexed Price Movement (Line)</h2>
+        <div id="lineChart"></div>
+      </div>
+
+      <div class="card">
+        <h2>Total Growth Over Period (Bar)</h2>
+        <div id="barChart"></div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

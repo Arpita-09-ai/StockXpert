@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>StockXpert – Portfolio & Virtual Trading</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script defer src="js/common.js"></script>
+  <script defer src="js/portfolio.js"></script>
+</head>
+<body class="page theme-dark" onload="applyTheme(); requireAuth(); initWallet(); renderPortfolio();">
+  <div class="layout">
+
+    <!-- Sidebar -->
+    <div class="sidebar">
+      <div>
+        <div class="logo">StockXpert</div>
+        <div style="font-size:0.8rem; color:var(--muted); margin-top:4px;">
+          Logged in as: <span id="currentUser"></span>
+        </div>
+      </div>
+      <div>
+        <div class="nav-section-title">Navigation</div>
+        <a class="nav-link" href="dashboard.html">Dashboard</a>
+        <a class="nav-link" href="portfolio.html">Portfolio</a>
+        <a class="nav-link" href="comparison.html">Comparison</a>
+        <a class="nav-link" href="news.html">News</a>
+        <a class="nav-link" href="learn.html">Learn</a>
+        <a class="nav-link" href="about.html">About</a>
+      </div>
+      <div>
+        <div class="nav-section-title">Theme</div>
+        <select id="themeSelect" class="theme-select" onchange="changeTheme(this.value)">
+          <option value="dark">Trading Dark</option>
+          <option value="light">Finance Light</option>
+          <option value="glass">Glassmorphism</option>
+        </select>
+      </div>
+      <div>
+        <button class="btn btn-ghost" onclick="logout()">Logout</button>
+      </div>
+    </div>
+
+    <!-- Main -->
+    <div class="main">
+
+      <div class="card">
+        <h2>Your Virtual Trading Wallet</h2>
+        <p style="margin:6px 0 10px;">Start with any virtual money and trade to learn.</p>
+        <h3 style="font-size:1.2rem; margin-bottom:6px;">Wallet Balance: <span id="walletBalance">--</span></h3>
+        <button class="btn btn-primary" style="width:auto;" onclick="resetWallet()">Reset Wallet</button>
+      </div>
+
+      <div class="card">
+        <h2>Buy Stocks</h2>
+        <input id="buySymbol" class="input" placeholder="Symbol e.g. TCS">
+        <input id="buyQty" class="input" placeholder="Quantity">
+        <input id="buyPrice" class="input" placeholder="Price">
+        <button class="btn btn-primary" style="width:auto;" onclick="buyStock()">Buy</button>
+      </div>
+
+      <div class="card">
+        <h2>Sell Stocks</h2>
+        <input id="sellSymbol" class="input" placeholder="Symbol e.g. TCS">
+        <input id="sellQty" class="input" placeholder="Quantity">
+        <input id="sellPrice" class="input" placeholder="Price">
+        <button class="btn btn-primary" style="width:auto;" onclick="sellStock()">Sell</button>
+      </div>
+
+      <div class="card">
+        <h2>Holdings</h2>
+        <table id="portfolioTable"></table>
+      </div>
+
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>StockXpert – Learn</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script defer src="js/common.js"></script>
+  <script defer src="js/quiz.js"></script>
+</head>
+<body class="page theme-dark" onload="applyTheme(); requireAuth(); loadBestScore();">
+  <div class="layout">
+
+    <!-- Sidebar -->
+    <div class="sidebar">
+      <div>
+        <div class="logo">StockXpert</div>
+        <div style="font-size:0.8rem; color:var(--muted); margin-top:4px;">
+          Logged in as: <span id="currentUser"></span>
+        </div>
+      </div>
+      <div>
+        <div class="nav-section-title">Navigation</div>
+        <a class="nav-link" href="dashboard.html">Dashboard</a>
+        <a class="nav-link" href="portfolio.html">Portfolio</a>
+        <a class="nav-link" href="comparison.html">Comparison</a>
+        <a class="nav-link" href="news.html">News</a>
+        <a class="nav-link" href="learn.html">Learn</a>
+        <a class="nav-link" href="about.html">About</a>
+      </div>
+      <div>
+        <div class="nav-section-title">Theme</div>
+        <select id="themeSelect" class="theme-select" onchange="changeTheme(this.value)">
+          <option value="dark">Trading Dark</option>
+          <option value="light">Finance Light</option>
+          <option value="glass">Glassmorphism</option>
+        </select>
+      </div>
+      <div>
+        <button class="btn btn-ghost" onclick="logout()">Logout</button>
+      </div>
+    </div>
+
+    <!-- Main -->
+    <div class="main">
+
+      <div class="card">
+        <h1>📘 Learn about the Stock Market & Economics</h1>
+        <p style="font-size:0.9rem; color:var(--muted); margin-top:6px;">
+          Basics of supply & demand, indicators, portfolio & risk management explained below.
+        </p>
+        <ul style="margin-top:8px; line-height:1.5;">
+          <li>📌 A stock represents partial ownership in a company</li>
+          <li>📌 Demand and supply decide stock price (equilibrium point)</li>
+          <li>📌 SMA shows price stability vs trend</li>
+          <li>📌 MACD shows momentum and price reversal signals</li>
+          <li>📌 Portfolio diversification reduces risk</li>
+          <li>📌 High return always comes with high risk</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2>🧠 Take Quiz — Test What You've Learned</h2>
+        <p>Your Best Score: <b id="bestScore">0</b> / 10</p>
+        <div id="quizBox"></div>
+        <button class="btn btn-primary" style="margin-top:10px;" onclick="startQuiz()">Start Quiz</button>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

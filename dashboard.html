@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>StockXpert – Dashboard</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
+  <script defer src="js/common.js"></script>
+  <script defer src="js/dashboard.js"></script>
+</head>
+<body class="page theme-dark" onload="applyTheme(); requireAuth(); setTimeout(loadChart, 100);">
+  <div class="layout">
+
+    <!-- Sidebar -->
+    <div class="sidebar">
+      <div>
+        <div class="logo">StockXpert</div>
+        <div style="font-size:0.8rem; color:var(--muted); margin-top:4px;">
+          Logged in as: <span id="currentUser"></span>
+        </div>
+      </div>
+      <div>
+        <div class="nav-section-title">Navigation</div>
+        <a class="nav-link" href="dashboard.html">Dashboard</a>
+        <a class="nav-link" href="portfolio.html">Portfolio</a>
+        <a class="nav-link" href="comparison.html">Comparison</a>
+        <a class="nav-link" href="news.html">News</a>
+        <a class="nav-link" href="learn.html">Learn</a>
+        <a class="nav-link" href="about.html">About</a>
+      </div>
+      <div>
+        <div class="nav-section-title">Theme</div>
+        <select id="themeSelect" class="theme-select" onchange="changeTheme(this.value)">
+          <option value="dark">Trading Dark</option>
+          <option value="light">Finance Light</option>
+          <option value="glass">Glassmorphism</option>
+        </select>
+      </div>
+      <div>
+        <button class="btn btn-ghost" onclick="logout()">Logout</button>
+      </div>
+    </div>
+
+    <!-- Main -->
+    <div class="main">
+
+      <div class="grid-2">
+
+        <!-- CHART SECTION -->
+        <div>
+          <div class="card">
+            <h2>Stock Chart</h2>
+            <div style="margin:8px 0;">
+              <input id="stockInput" class="input" style="max-width:200px;" placeholder="Symbol e.g. TCS">
+              <button class="btn btn-primary" style="width:auto; margin-left:6px;" onclick="loadChart()">Load</button>
+            </div>
+            <h3 id="stockTitle" style="font-size:0.9rem; margin-bottom:6px;"></h3>
+            <div id="chart"></div>
+          </div>
+        </div>
+
+        <!-- RIGHT PANEL -->
+        <div>
+
+          <!-- RISK GAUGE -->
+          <div class="card">
+            <h2>Risk Score Meter</h2>
+            <p style="font-size:0.85rem;color:var(--muted);margin-bottom:4px;">
+              Based on price volatility + SMA deviation + MACD momentum.
+            </p>
+            <div id="gauge" style="height:260px;"></div>
+            <p id="riskLabel" style="font-size:1rem; text-align:center; margin-top:4px;"></p>
+          </div>
+
+          <!-- FINANCIAL SNAPSHOT -->
+          <div class="card">
+            <h2>Company Snapshot</h2>
+            <table style="margin-top:6px; font-size:0.9rem;">
+              <tr><td>EPS</td><td id="snapEPS"></td></tr>
+              <tr><td>P/E Ratio</td><td id="snapPE"></td></tr>
+              <tr><td>Market Cap</td><td id="snapMCap"></td></tr>
+              <tr><td>Revenue Growth</td><td id="snapRev"></td></tr>
+            </table>
+          </div>
+
+          <!-- PREDICTION -->
+          <div class="card">
+            <h2>Prediction</h2>
+            <p id="prediction"></p>
+            <input id="alertInput" class="input" style="max-width:150px; margin-top:8px;" placeholder="Target price">
+            <button class="btn btn-primary" style="width:auto; margin-left:4px;" onclick="setAlert()">Set</button>
+            <p id="alertMessage" class="alert-text"></p>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+</body>
+</html>

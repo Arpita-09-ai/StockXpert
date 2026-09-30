@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>StockXpert – Market News</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script defer src="js/common.js"></script>
+</head>
+<body class="page theme-dark" onload="applyTheme(); requireAuth(); highlight('news');">
+  <div class="layout">
+
+    <!-- Sidebar -->
+    <div class="sidebar">
+      <div>
+        <div class="logo">StockXpert</div>
+        <div class="user-label">Logged in as: <span id="currentUser"></span></div>
+      </div>
+      <div class="nav">
+        <a id="nav-dashboard" class="nav-link" href="dashboard.html">Dashboard</a>
+        <a id="nav-portfolio" class="nav-link" href="portfolio.html">Portfolio</a>
+        <a id="nav-comparison" class="nav-link" href="comparison.html">Comparison</a>
+        <a id="nav-news" class="nav-link active" href="news.html">News</a>
+        <a id="nav-learn" class="nav-link" href="learn.html">Learn</a>
+        <a id="nav-about" class="nav-link" href="about.html">About</a>
+      </div>
+      <div>
+        <select id="themeSelect" class="theme-select" onchange="changeTheme(this.value)">
+          <option value="dark">Trading Dark</option>
+          <option value="light">Finance Light</option>
+          <option value="glass">Glassmorphism</option>
+        </select>
+      </div>
+      <div><button class="btn btn-ghost" onclick="logout()">Logout</button></div>
+    </div>
+
+    <!-- Main -->
+    <div class="main">
+      <h2 class="title">📢 Stock Market News</h2>
+      <div class="news-box">
+        <h3>IT & Technology</h3>
+        <ul>
+          <li>Infosys announces strong quarterly guidance amid cloud expansion.</li>
+          <li>IT exports cross 200 billion mark, boosting sector optimism.</li>
+        </ul>
+      </div>
+
+      <div class="news-box">
+        <h3>Banking & Finance</h3>
+        <ul>
+          <li>HDFC Bank reports steady loan growth & declining NPA levels.</li>
+          <li>RBI keeps repo rate unchanged, supporting banking stability.</li>
+        </ul>
+      </div>
+
+      <div class="news-box">
+        <h3>Energy & Oil</h3>
+        <ul>
+          <li>Reliance Energy sees demand surge due to industrial growth.</li>
+          <li>Crude oil stabilizes globally, reducing volatility risk.</li>
+        </ul>
+      </div>
+
+      <div class="news-box">
+        <h3>Indian Economy</h3>
+        <ul>
+          <li>GDP expected to grow above 7% supported by domestic demand.</li>
+          <li>Inflation drops to 5.1% helping retail market rebound.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
