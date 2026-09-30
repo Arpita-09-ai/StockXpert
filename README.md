@@ -307,7 +307,3 @@ purposes.
 It does not execute real trades and does not provide professional financial
 advice. Market data, calculations, predictions and risk indicators should be
 used only for learning and simulation.
-
---------------------------------------------------------------------------------
-                              DEVELOPED BY
---------------------------------------------------------------------------------
